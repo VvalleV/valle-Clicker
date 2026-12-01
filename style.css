@@ -1,0 +1,349 @@
+/* Code created with AI assistance in accordance with course guidelines on disclosing AI-generated code in a comment. */
+
+/* Base page layout and theme variables */
+:root {
+    --bg-dark: #70040b;
+    --panel-bg: #fffdf9;
+    --utd-red: #da291c;
+    --utd-red-dark: #8f160d;
+    --utd-red-deep: #b71c1c;
+    --utd-gold: #fbe122;
+    --gold-muted: #c09002;
+    --ink-dark: #1d1a1a;
+    --ink-muted: #595252;
+    --pitch-top: #fd0909;
+    --pitch-mid: #fffdf9d0;
+    --pitch-grass: #000000;
+  }
+  
+  /* Global reset and centering */
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle at top, #2d0d10 0%, var(--bg-dark) 65%);
+    color: var(--ink-dark);
+    margin: 0;
+    padding: 24px 16px 36px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  
+  /* Main page wrapper */
+  .app-wrapper {
+    width: 100%;
+    max-width: 940px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  
+  /* Shared card/panel styling aligned with wireframe boxes */
+  .panel {
+    background-color: var(--panel-bg);
+    border: 3px solid var(--utd-red);
+    border-radius: 14px;
+    box-shadow: 0 6px 0 var(--utd-red-dark), 0 12px 24px rgba(0, 0, 0, 0.35);
+  }
+  
+  /* Top header banner */
+  .top-banner {
+    background: linear-gradient(90deg, var(--utd-red-dark) 0%, var(--utd-red) 50%, var(--utd-red-dark) 100%);
+    color: #ffffff;
+    border: 3px solid var(--utd-gold);
+    border-radius: 14px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+  }
+  
+  .banner-icon {
+    font-size: 2rem;
+    line-height: 1;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+  }
+  
+  h1 {
+    margin: 0;
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 2px 0 var(--utd-red-dark);
+  }
+  
+  /* Two-column main layout: game stage on the left, stats and upgrades on the right */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  
+  /* Main game container (#game) */
+  #game {
+    padding: 28px 24px 22px;
+    background: linear-gradient(180deg, var(--pitch-top) 0%, var(--pitch-mid) 56%, var(--pitch-grass) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 390px;
+  }
+  
+  /* Primary clickable football target (#click-target) */
+  #click-target {
+    width: 172px;
+    height: 172px;
+    margin-top: 14px;
+    border-radius: 50%;
+    border: 4px solid var(--utd-red);
+    background-color: #ffffff;
+    font-size: 5.75rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 0 var(--utd-red-deep), 0 14px 22px rgba(183, 28, 28, 0.25);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    user-select: none; /* Prevent accidental text/emoji highlighting during fast clicks */
+  }
+  
+  #click-target:hover {
+    background-color: #fff6f6;
+    transform: scale(1.03);
+  }
+  
+  /* Tactile press feedback on click */
+  #click-target:active {
+    transform: scale(0.93) translateY(5px);
+    box-shadow: 0 3px 0 var(--utd-red-deep);
+  }
+  
+  /* Feedback message area (#message-area) with reserved height to prevent layout jump */
+  #message-area {
+    width: 100%;
+    min-height: 48px;
+    margin: 22px 0 0;
+    padding: 10px 16px;
+    background-color: #ffffff;
+    border: 2px solid var(--ink-dark);
+    border-radius: 10px;
+    color: var(--ink-dark);
+    font-size: 1.08rem;
+    font-weight: 700;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+  }
+  
+  /* Right sidebar column */
+  .side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  /* Score and click-rate box (#stats) */
+  #stats {
+    padding: 18px 20px;
+    text-align: center;
+  }
+  
+  .stats-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink-dark);
+  }
+  
+  .trophy-icon {
+    color: var(--gold-muted);
+    font-size: 1.45rem;
+  }
+  
+  #score {
+    font-size: 2.9rem;
+    font-weight: 900;
+    color: var(--utd-red);
+    margin: 6px 0 4px;
+    line-height: 1.05;
+    letter-spacing: 0.5px;
+  }
+  
+  .per-click-info {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  
+  /* Upgrades list wrapper */
+  #upgrades {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  /* Upgrade cards (#upgrade-card and #upgrade-card-2) */
+  .upgrade-box {
+    padding: 15px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+  
+  .upgrade-box:hover {
+    transform: translateY(-3px);
+    border-color: var(--utd-red-deep);
+    box-shadow: 0 9px 0 var(--utd-red-dark), 0 14px 22px rgba(0, 0, 0, 0.35);
+  }
+  
+  .upgrade-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .upgrade-icon {
+    color: var(--utd-red);
+    font-size: 1.1rem;
+  }
+  
+  .upgrade-header h2 {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--ink-dark);
+  }
+  
+  .upgrade-effect,
+  .upgrade-level-info,
+  .upgrade-price-info {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink-dark);
+  }
+  
+  .upgrade-price-info {
+    color: var(--utd-red-dark);
+    font-weight: 700;
+  }
+  
+  /* Upgrade purchase buttons */
+  .upgrade-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 14px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    background-color: var(--utd-gold);
+    color: var(--bg-dark);
+    border: 2px solid var(--bg-dark);
+    border-radius: 9px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--bg-dark);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+  }
+  
+  .upgrade-btn:hover:not(.disabled) {
+    background-color: #ffea4d;
+    transform: translateY(-1px);
+  }
+  
+  .upgrade-btn:active:not(.disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--bg-dark);
+  }
+  
+  /* Visual disabled state toggled via JS classList when score < upgradeCost */
+  .disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  }
+  
+  /* Bottom bar and Start/Reset button (#start-button) */
+  .bottom-bar {
+    display: flex;
+  }
+  
+  #start-button {
+    width: 100%;
+    padding: 15px 22px;
+    background: linear-gradient(180deg, #e53124 0%, var(--utd-red) 100%);
+    color: #ffffff;
+    border: 3px solid var(--utd-gold);
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 6px 0 var(--utd-red-dark), 0 12px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  }
+  
+  #start-button:hover {
+    filter: brightness(1.06);
+  }
+  
+  #start-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--utd-red-dark);
+  }
+  
+  /* Tablet and mobile responsive adjustments */
+  @media (max-width: 760px) {
+    body {
+      padding: 16px 12px 28px;
+    }
+  
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    #game {
+      min-height: 320px;
+    }
+  
+    #click-target {
+      width: 145px;
+      height: 145px;
+      font-size: 4.75rem;
+    }
+  
+    h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.6px;
+    }
+  
+    #start-button {
+      font-size: 1.1rem;
+    }
+  }
