@@ -21,7 +21,73 @@
     <div class="main-grid">
       <main id="game" class="panel">
         <button id="click-target" type="button" aria-label="Click the football to earn points">
+          ⚽
         </button>
 
         <p id="message-area" aria-live="polite">Tap the ball to earn points!</p>
       </main>
+
+      <aside class="side-column">
+        <!-- Score, click power, and passive income stats -->
+        <section id="stats" class="panel">
+          <div class="stats-header">
+            <span class="trophy-icon" aria-hidden="true">🏆</span>
+            <span class="stats-label">Points:</span>
+          </div>
+          <div id="score">0</div>
+          <p class="per-click-info">Points per click: <span id="points-per-click">1</span></p>
+          <p class="per-second-info">Points per second: <span id="points-per-second">0</span></p>
+        </section>
+
+        <!-- Upgrades section: Past, Present, and Auto-Click Legend -->
+        <section id="upgrades" aria-label="Upgrades">
+          <!-- Upgrade 1 (Past): Wayne Rooney -->
+          <div id="upgrade-card" class="panel upgrade-box">
+            <div class="upgrade-header">
+              <span class="upgrade-icon" aria-hidden="true">▲</span>
+              <h2>Wayne Rooney (click)</h2>
+            </div>
+            <p class="upgrade-effect">+1 point per click</p>
+            <p class="upgrade-level-info">Level: <span id="upgrade-1-level">0</span></p>
+            <p class="upgrade-price-info">Cost: <span id="upgrade-cost">10</span> ⚽</p>
+            <button id="buy-upgrade" class="upgrade-btn" type="button">Buy</button>
+          </div>
+
+          <!-- Upgrade 2 (Present): Bruno Fernandes -->
+          <div id="upgrade-card-2" class="panel upgrade-box">
+            <div class="upgrade-header">
+              <span class="upgrade-icon" aria-hidden="true">▲</span>
+              <h2>Bruno Fernandes (click)</h2>
+            </div>
+            <p class="upgrade-effect">+2 points per click</p>
+            <p class="upgrade-level-info">Level: <span id="upgrade-2-level">0</span></p>
+            <p class="upgrade-price-info">Cost: <span id="upgrade-2-cost">50</span> ⚽</p>
+            <button id="buy-upgrade-2" class="upgrade-btn" type="button">Buy</button>
+          </div>
+
+          <!-- Upgrade 3 (Auto-Clicker Legend): Sir Alex Ferguson -->
+          <div id="upgrade-card-3" class="panel upgrade-box">
+            <div class="upgrade-header">
+              <span class="upgrade-icon" aria-hidden="true">⏱</span>
+              <h2>Sir Alex Ferguson (Auto)</h2>
+            </div>
+            <p class="upgrade-effect">+1 point per second (auto)</p>
+            <p class="upgrade-level-info">Level: <span id="upgrade-3-level">0</span></p>
+            <p class="upgrade-price-info">Cost: <span id="upgrade-3-cost">100</span> ⚽</p>
+            <button id="buy-upgrade-3" class="upgrade-btn" type="button">Buy</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Bottom bar with start button -->
+    <footer class="bottom-bar">
+      <button id="start-button" type="button">
+        <span class="play-icon" aria-hidden="true">▶</span>
+        <span>Start Game</span>
+      </button>
+    </footer>
+  </div>
+
+</body>
+</html>
